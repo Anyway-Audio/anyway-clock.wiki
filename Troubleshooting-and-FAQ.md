@@ -35,6 +35,9 @@ Not today. They keep the time. Anyway Clock sets them up and watches them.
 **Can it lead Dante devices?**
 By PTP's rules it should, in AES67 mode, as its priority1 is lower. We have not tried it.
 
+**Did its clock identity change with Anyway Stream 0.1.0-beta.9?**
+No. linuxptp gives it, from the network card. A list that names this clock stays right. Computers that run the `anyway` command [did change](https://github.com/Anyway-Audio/anyway-stream/wiki/PTP-basics-and-domains#new-clock-identities-from-010-beta9).
+
 **Will it work without anything else from Anyway?**
 Yes.
 
