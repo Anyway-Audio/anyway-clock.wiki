@@ -1,0 +1,1 @@
+No release yet: this wiki describes the main branch. The [docs](https://github.com/Anyway-Audio/anyway-clock/tree/main/docs) in the repository hold the full reference. Licence: AGPL-3.0-or-later, with commercial exceptions ([COMMERCIAL.md](https://github.com/Anyway-Audio/anyway-clock/blob/main/COMMERCIAL.md)).

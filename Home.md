@@ -1,56 +1,34 @@
 # Anyway Clock
 
-Set-up, health and control for a Raspberry Pi PTP grandmaster. Part of
-[Anyway Audio](https://anyway.audio).
+Anyway Clock turns a Raspberry Pi into a PTP clock for an audio network, with GPS or without. It sets up linuxptp and chrony, says honestly how good the time is, and lets you decide which clock leads.
 
-linuxptp, chrony and gpsd keep the time. `anyway-clock` renders their
-configs, says how good the clock really is, and pins its rank.
+> **No release yet.** This wiki describes the main branch, which you build yourself. It is an alpha. **The GPS path has not run on real hardware yet.** Do not make it the only clock of a network that people rely on.
+
+## Do I need it?
+
+Probably not. Every AES67 network needs one good clock, and a Dante device or any PTP grandmaster is one already. [PTP clocks, simply](https://github.com/Anyway-Audio/anyway-stream/wiki/PTP-basics-and-domains) explains.
+
+It is for you if you want a clock tied to GPS time, on open hardware, that you can watch and control.
 
 ## Start here
 
-| | |
+| I want to... | Page |
 |---|---|
-| Install and first run | [docs/getting-started.md](https://github.com/Anyway-Audio/anyway-clock/blob/main/docs/getting-started.md) |
-| Why a companion, and when Rust takes the servo | [docs/design.md](https://github.com/Anyway-Audio/anyway-clock/blob/main/docs/design.md) |
-| Metrics | [docs/metrics.md](https://github.com/Anyway-Audio/anyway-clock/blob/main/docs/metrics.md) |
-| Next: the clock on the routing page | [docs/aes70-face.md](https://github.com/Anyway-Audio/anyway-clock/blob/main/docs/aes70-face.md) |
+| Know what to buy or use | [Hardware](Hardware) |
+| Set it up | [Getting started](Getting-started) |
+| Know what the clock claims, and why | [What the clock tells the network](What-the-clock-tells-the-network) |
+| Use the commands | [Commands](Commands) |
+| Make it the leader | [Lead a network](Lead-a-network) |
+| Give computers NTP time too | [Serve NTP](Serve-NTP) |
+| Watch it | [Monitoring](Monitoring) |
+| Fix a problem | [Troubleshooting and FAQ](Troubleshooting-and-FAQ) |
+| See which standards it follows | [Standards and departures](Standards-and-departures) |
+| See what is being built | [In development](In-development) |
 
-## Commands
+## The family
 
-| Command | Does |
-|---|---|
-| `anyway-clock config` | ptp4l, ts2phc and chrony configs from one TOML file |
-| `anyway-clock status` | announced quality against what the clock can show; exit 0, 1, 2 |
-| `anyway-clock pin primary\|backup\|auto` | priority1 1, 2 or automatic; higher rank only once locked |
-| `anyway-clock serve` | applies the pin, `--apply-quality`, `--metrics` |
-
-## The rule
-
-Tell the truth about the clock; force rank only with priority1.
-
-| State | clockClass | clockAccuracy |
-|---|---|---|
-| Locked to GNSS | 6 | lock limit plus the receiver's stated error, else unknown |
-| Holdover | 7 | limit plus stated drift, else unknown |
-| Free running | 248 | unknown |
-
-A TCXO or OCXO appliance: priority1 128, locked or not. A plain crystal:
-250. Pinned primary 1, backup 2. 0 is left for a person.
-
-## Profiles
-
-| Profile | Hardware |
-|---|---|
-| `timehat` | Raspberry Pi 5 + TimeHAT: i226, GNSS, TCXO |
-| `plain-pi` | A Pi whose port has a PTP clock (Pi 5, CM4, CM5) |
-
-## Status
-
-Alpha. Tested against recorded tool output and a ptp4l in a private
-network namespace. Not yet run on a TimeHAT.
+Anyway Clock is one part of [Anyway Audio](https://anyway.audio). [How the products fit together](https://github.com/Anyway-Audio/anyway-route/wiki/How-the-products-fit-together). It works with any AES67 or ST 2110 network, not only with Anyway.
 
 ## Credits
 
-Ideas from [Time Pi](https://github.com/geerlingguy/time-pi) (Jeff
-Geerling) and [TimeHAT](https://github.com/Time-Appliances-Project/TimeHAT)
-(Time Appliances Project). No code or text from either.
+Ideas from Jeff Geerling's [Time Pi](https://github.com/geerlingguy/time-pi) and the Time Appliances Project's [TimeHAT](https://github.com/Time-Appliances-Project/TimeHAT). No code or text from either.
